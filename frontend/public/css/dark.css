@@ -1,0 +1,95 @@
+/*
+ * Dark mode. Applied when <html> has the "dark" class (see src/theme/theme-context.jsx).
+ *
+ * MUI and CodeMirror switch themes through their own theme objects. This file covers
+ * the rest: Tailwind / Material Tailwind utility classes that hard-code light colours,
+ * the problem text (HTML from the backend with an inline light background), and the
+ * react-split gutter + scrollbars.
+ *
+ * Palette: page #0f172a, surface #1e293b, border #334155, text #e2e8f0, muted #9fb0c6.
+ *
+ * Note: this project's Tailwind config goes through Material Tailwind's withMT(), which
+ * replaces the default palette - there is no "slate-*" colour, only gray / blue-gray /
+ * blue / green / red ... Use those (or plain CSS) when adding classes.
+ */
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+/* Surfaces */
+.dark .bg-white {
+  background-color: #1e293b;
+}
+.dark .bg-gray-50 {
+  background-color: #0f172a;
+}
+.dark .bg-blue-gray-50\/50 {
+  background-color: #131d33;
+}
+
+/* Text */
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-blue-gray-900,
+.dark .text-blue-gray-800,
+.dark .text-blue-gray-700 {
+  color: #e2e8f0;
+}
+.dark .text-gray-700,
+.dark .text-gray-600,
+.dark .text-gray-500,
+.dark .text-blue-gray-600,
+.dark .text-blue-gray-500 {
+  color: #9fb0c6;
+}
+.dark .text-blue-700,
+.dark .text-blue-600 {
+  color: #60a5fa;
+}
+
+/* Borders */
+.dark .border-gray-300 {
+  border-color: #334155;
+}
+.dark .divide-gray-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #334155;
+}
+
+/* Problem / explanation / complexity text comes from the backend as HTML with an
+   inline light grey background on its <pre> blocks. */
+.dark [style*="rgb(241 245 249)"] {
+  background-color: #0b1220 !important;
+  color: #e2e8f0;
+}
+
+/* react-split gutter between the problem and the editor */
+.dark .gutter {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+.dark .gutter.gutter-horizontal {
+  border-right-color: #334155;
+  border-left-color: #334155;
+}
+.dark .gutter.gutter-vertical {
+  border-top-color: #334155;
+}
+
+/* Scrollbars */
+.dark ::-webkit-scrollbar-thumb {
+  background: #64748b;
+  border-color: #64748b;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #1e293b;
+}
